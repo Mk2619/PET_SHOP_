@@ -1,0 +1,156 @@
+.explore-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.explore-menu h1 {
+  color: #262626;
+  font-weight: 500;
+  margin-top: 60px;
+}
+
+.explore-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-button {
+  display: none;
+  background-color: #8824ce;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-button:hover {
+  background-color: #6e1ea8;
+}
+
+.explore-menu-text {
+  max-width: 60%;
+  color: #808080;
+}
+
+.explore-menu-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+  margin: 20px 0px;
+  overflow-x: scroll;
+}
+
+.explore-menu-list::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-menu-list-item img {
+  width: 8.5vw;
+  min-width: 100px;
+  cursor: pointer;
+  border-radius: 10%;
+  transition: 0.2s;
+}
+
+.explore-menu-list-item .active {
+  border: 4px solid #8824ce;
+  padding: 2px;
+}
+
+.explore-menu-list-item p {
+  margin-top: 10px;
+  color: #747474;
+  font-size: max(1.4vw, 16px);
+  cursor: pointer;
+}
+
+.explore-menu hr {
+  margin: 10px 0px;
+  height: 2px;
+  background-color: #e2e2e2;
+  border: none;
+}
+
+/* Sidebar styles */
+.explore-menu-sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 200px;
+  height: 100vh;
+  background-color: #fff;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+  scrollbar-width: none;      /* Firefox: hide scrollbar */
+  -ms-overflow-style: none;
+}
+.explore-menu-sidebar::-webkit-scrollbar {
+  display: none;              /* Chrome & Safari: hide scrollbar */
+}
+
+.explore-menu-sidebar.open {
+  left: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #8824ce;
+  float: right;
+  margin-bottom: 20px;
+}
+
+.explore-menu-sidebar .explore-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  overflow-x: hidden;
+}
+
+/* Desktop list hidden on mobile */
+.desktop-list {
+  display: flex;
+}
+
+@media (max-width: 1050px) {
+  .explore-menu-text {
+    max-width: 100%;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-list {
+    display: none;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .explore-menu {
+    gap: 10px;
+  }
+
+  .explore-menu h1 {
+    font-size: 20px;
+  }
+
+  .explore-menu-text {
+    font-size: 13px;
+  }
+}

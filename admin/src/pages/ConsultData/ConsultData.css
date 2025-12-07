@@ -1,0 +1,79 @@
+.admin-vet-container {
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+}
+
+.admin-vet-container h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.consult-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.9); /* opaque glass effect */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.consult-table th,
+.consult-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  font-size: 14px;
+}
+
+.consult-table th {
+  background-color: #0f61e2;
+  color: #fff;
+}
+
+.consult-table tr:hover {
+  background-color: rgba(15, 97, 226, 0.1);
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+  margin: 10px 0;
+}
+
+@media (max-width: 768px) {
+  .consult-table,
+  .consult-table thead,
+  .consult-table tbody,
+  .consult-table th,
+  .consult-table td,
+  .consult-table tr {
+    display: block;
+  }
+
+  .consult-table thead tr {
+    display: none;
+  }
+
+  .consult-table tr {
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #ddd;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .consult-table td {
+    padding-left: 50%;
+    position: relative;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  .consult-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+}

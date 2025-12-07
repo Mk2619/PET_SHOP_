@@ -1,0 +1,76 @@
+.food-display {
+  width: 100%;
+  max-width: 1600px;
+  margin: 30px auto;
+}
+
+.food-display-title {
+  font-size: max(2vw, 24px);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* GRID LIST */
+.food-display-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+  padding: 40px 28px;
+  background-color: rgba(224, 224, 224, 0.6);
+  border-radius: 15px;
+}
+
+.no-products {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #777;
+  margin-top: 40px;
+}
+
+.food-display-list > * {
+  width: 100%;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+/* DESKTOP: exact 3 columns */
+@media (min-width: 1800px) {
+  .food-display-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 54px;
+  }
+  .food-display {
+    max-width: 1920px;
+  }
+}
+
+/* TABLET: 2 columns */
+@media (max-width: 1100px) {
+  .food-display-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 20px;
+  }
+}
+
+/* MOBILE: 1 column */
+@media (max-width: 700px) {
+  .food-display-list {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 10px;
+  }
+  .food-display {
+    width: 98%;
+    margin: 12px auto;
+  }
+  .food-display-title {
+    font-size: 18px;
+  }
+}

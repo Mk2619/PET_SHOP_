@@ -1,0 +1,147 @@
+/* ConsultVet.css */
+
+/* Container */
+.consult-vet-container {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #e9e2c8;
+  padding-top: 120px; /* ensures navbar is not overlapped */
+}
+
+/* Header Image */
+.consult-header {
+  width: 100%;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.consult-header img {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Content */
+.content {
+  width: 90%;
+  max-width: 900px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.content h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Middle Image */
+.vet-middle-image {
+  width: 100%;
+  margin: 40px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.vet-middle-image img {
+  width: 100%;
+  max-width: 1400px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vet-middle-image img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Vet Form */
+.vet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.8); /* glass effect */
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+}
+
+.vet-form input,
+.vet-form select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+}
+
+.vet-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0f61e2;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.vet-form button:hover {
+  background-color: #094ab0;
+}
+
+/* Success & Error Messages */
+.success-msg {
+  color: green;
+  margin-top: 10px;
+}
+
+.error-msg {
+  color: red;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .consult-header img,
+  .vet-middle-image img {
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  .vet-form {
+    padding: 15px;
+  }
+
+  .content h1 {
+    font-size: 1.6rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .vet-form input,
+  .vet-form select,
+  .vet-form button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

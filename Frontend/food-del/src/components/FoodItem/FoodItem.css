@@ -1,0 +1,231 @@
+.food-item {
+  width: 100%;
+  min-width: 0; 
+  margin: auto;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #00000015;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeIn 1s;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.food-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 40px #00000035;
+}
+
+.food-item-img-container {
+  width: 100%;
+  height: 53%;
+  position: relative;
+  overflow: hidden;
+}
+
+.food-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px 22px 0 0;
+}
+
+.food-item-img-container .add,
+.food-item-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  z-index: 5;
+}
+
+.food-item-img-container .add {
+  width: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s, border 0.2s;
+}
+.food-item-img-container .add:hover {
+  border: 2px solid #ec08e9;
+  transform: scale(1.1);
+}
+
+.food-item-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 50px;
+  background: #fff;
+  box-shadow: 0 2px 6px #00000015;
+}
+.food-item-counter img {
+  width: 28px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.food-item-counter img:hover {
+  transform: scale(1.1);
+}
+
+.food-item-info {
+  flex: 1;
+  padding: 18px 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.food-item-name-rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.food-item-name-rating p {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 78%;
+}
+.food-item-name-rating img {
+  width: 80px;
+}
+
+.food-item-desc {
+  color: #676767;
+  font-size: 15px;
+  margin: 8px 0 6px 0;
+  min-height: 32px;
+  max-height: 56px;
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height 0.4s, opacity 0.3s;
+  line-height: 1.4;
+}
+
+.food-item-desc.expanded {
+  max-height: 200px;
+  overflow-y: auto;
+}
+.food-item-desc.expanded::-webkit-scrollbar {
+  width: 4px;
+}
+.food-item-desc.expanded::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.read-more-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  text-align: left;
+  transition: color 0.2s;
+}
+.read-more-btn:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: 1.18em;
+}
+
+.original-price {
+  color: #888;
+  position: relative;
+  font-size: 18px;
+  font-weight: 500;
+}
+.original-price::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: red;
+  transform: rotate(-15deg);
+  transform-origin: center;
+}
+
+.discounted-price {
+  color: #FF4C24;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.discount-triangle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 52px solid #FF4C24;
+  border-right: 52px solid transparent;
+  z-index: 10;
+}
+.discount-triangle span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transform: rotate(-45deg);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  width: 44px;
+  text-align: center;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1000px) {
+  .food-item {
+    aspect-ratio: 0.95/1;
+    min-width: 260px;
+    min-height: 320px;
+  }
+  .food-item-info {
+    padding: 12px 10px 10px 10px;
+  }
+  .food-item-name-rating p {
+    font-size: 15px;
+  }
+  .food-item-name-rating img {
+    width: 55px;
+  }
+  .food-item-desc {
+    font-size: 12px;
+    max-height: 40px;
+  }
+  .original-price {
+    font-size: 14px;
+  }
+  .discounted-price {
+    font-size: 17px;
+  }
+  .discount-triangle {
+    border-top: 30px solid #FF4C24;
+    border-right: 30px solid transparent;
+  }
+  .discount-triangle span {
+    font-size: 8px;
+    width: 24px;
+    top: 2px;
+    left: 2px;
+  }
+}

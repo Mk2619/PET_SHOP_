@@ -1,0 +1,170 @@
+/* ====== Container ====== */
+.admin-vet-container {
+  padding: 2rem;
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #f8fafc, #eef3f9);
+  min-height: 100vh;
+  color: #333;
+}
+
+.admin-vet-container h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #0f61e2;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ====== Table ====== */
+.consult-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+.consult-table th,
+.consult-table td {
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 15px;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.consult-table th {
+  background: linear-gradient(135deg, #0f61e2, #1a75ff);
+  color: #fff;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.consult-table tr:hover {
+  background-color: rgba(15, 97, 226, 0.08);
+  transition: background 0.25s ease;
+}
+
+.consult-table td {
+  color: #333;
+}
+
+/* ====== Error & Empty States ====== */
+.error-msg {
+  color: #f44336;
+  background: #ffeaea;
+  border-radius: 8px;
+  text-align: center;
+  margin: 1rem 0;
+  padding: 10px 0;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.no-data {
+  text-align: center;
+  color: #777;
+  font-size: 16px;
+  margin-top: 1rem;
+}
+
+/* ====== Form Inputs (for booking form / filters) ====== */
+.input-field {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 14px;
+  border: 1px solid #cfd6e1;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  border-color: #0f61e2;
+  box-shadow: 0 0 0 3px rgba(15, 97, 226, 0.2);
+}
+
+.input-label {
+  font-size: 14px;
+  color: #444;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* ====== Buttons ====== */
+.btn {
+  background: linear-gradient(135deg, #0f61e2, #1a75ff);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #1a75ff, #0f61e2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 97, 226, 0.25);
+}
+
+/* ====== Responsive Table ====== */
+@media (max-width: 900px) {
+  .admin-vet-container {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .consult-table,
+  .consult-table thead,
+  .consult-table tbody,
+  .consult-table th,
+  .consult-table td,
+  .consult-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .consult-table thead tr {
+    display: none;
+  }
+
+  .consult-table tr {
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e5e9f0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 10px 0;
+  }
+
+  .consult-table td {
+    padding-left: 48%;
+    position: relative;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: none;
+    min-height: 40px;
+  }
+
+  .consult-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: #0f61e2;
+    font-size: 13px;
+  }
+}

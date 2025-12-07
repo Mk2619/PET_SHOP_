@@ -1,0 +1,349 @@
+/* ---------------- CONTAINER ---------------- */
+.navbar {
+  width: 100%;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6); /* semi-transparent */
+  backdrop-filter: blur(10px); /* glass effect */
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ---------------- LOGO SECTION ---------------- */
+.navbar-logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.logo {
+  width: 93px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+  margin-left: 4px;
+}
+
+/* ---------------- DESKTOP MENU ---------------- */
+.navbar-menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #49557e;
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 0;
+  transition: 0.3s;
+}
+.nav-link:hover {
+  color: #0f61e2;
+}
+.nav-link.active {
+  border-bottom: 2px solid #49557e;
+  padding-bottom: 2px;
+}
+
+/* ---------------- RIGHT SECTION ---------------- */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* ---------------- SEARCH ---------------- */
+.search-container {
+  position: relative;
+}
+.search-input {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  width: 100%;
+  max-width: 300px;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+.search-input:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.search-input:focus {
+  border-color: #4A90E2;
+  box-shadow: 0 0 8px rgba(74, 144, 226, 0.4);
+}
+
+.search-results {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  list-style: none;
+  padding: 5px 0;
+  z-index: 100;
+}
+.search-results li {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.search-results li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.search-results li img {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 5px;
+}
+.search-close-btn {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ---------------- PROFILE DROPDOWN ---------------- */
+.nav-profile-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  list-style: none;
+}
+.navbar-profile:hover .nav-profile-dropdown {
+  display: flex;
+}
+.nav-profile-dropdown li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.nav-profile-dropdown li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------------- CART DOT ---------------- */
+.navbar-search-icon {
+  position: relative;
+  cursor: pointer;
+}
+.navbar-search-icon .dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #171414;
+  top: -1px;
+  right: -6px;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.navbar-right button {
+  padding: 13px 26px;
+  border-radius: 50px;
+  border: 1px solid #fff;
+  background: #0f61e2f2;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.navbar-right button:hover {
+  background: #7379eff5;
+}
+
+/* ---------------- MOBILE HOME BUTTON ---------------- */
+.mobile-home-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  background: #0f61e2;
+  color: #fff;
+  border-radius: 50px;
+  font-weight: bold;
+  z-index: 1000;
+  cursor: pointer;
+}
+.mobile-home-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ---------------- HAMBURGER ---------------- */
+/* keep hamburger as the single mobile menu trigger */
+.hamburger {
+  width: 35px;
+  height: 26px;
+  display: none; /* shown only on mobile via media query */
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  margin-left: 2px;
+  margin-top: 3px;
+  z-index: 1001;
+}
+.hamburger span {
+  height: 3px;
+  width: 100%;
+  background: #0f61e2;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* subtle open state styling (keeps visual stable) */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------------- OVERLAY ---------------- */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 1000;
+}
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+.dashboard {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 270px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 60px 25px 25px;
+  transform: translateX(-100%);
+  transition: 0.3s;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  border-radius: 0 10px 10px 0;
+}
+.overlay.open .dashboard {
+  transform: translateX(0);
+}
+
+/* DASHBOARD CLOSE BUTTON */
+.dashboard-close-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  color: #0f61e2;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* DASHBOARD BUTTONS */
+.dashboard button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #0f61e2, #3b82f6);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.dashboard button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #3b82f6, #0f61e2);
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 750px) {
+  .navbar-menu {
+    display: none;
+  }
+  
+  .search-input {
+    width: 150px;
+  }
+  .search-results {
+    width: 150px;
+  }
+  .navbar-logo-section {
+    padding-left: 8px;
+    padding-top: 10px;
+  }
+
+  /* Show hamburger on mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* hide right side icons on mobile (dashboard will contain those actions) */
+  .navbar-right {
+    display: none !important;
+  }
+
+  /* show the mobile home button */
+
+
+
+  /* .mobile-home-btn {
+    display: block;
+  } */
+}
+
+/* keep the hamburger open styles consistent */
+.hamburger.open span:nth-child(1),
+.hamburger.open span:nth-child(2),
+.hamburger.open span:nth-child(3) {
+  opacity: 1 !important;
+}

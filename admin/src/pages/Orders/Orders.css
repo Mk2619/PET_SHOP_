@@ -1,0 +1,170 @@
+.order-item {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 30px;
+  border: 1px solid tomato;
+  padding: 20px;
+  margin: 30px 0px;
+  font-size: 14px;
+  color: #505050;
+  border-radius: 12px;
+  background-color: #fffdfc;
+}
+
+.order-item-food,
+.order-item-name {
+  font-weight: 600;
+}
+
+.order-item-name {
+  margin-top: 30px;
+  margin-bottom: 5px;
+}
+
+.order-item-address {
+  margin-bottom: 10px;
+}
+
+.order-item select {
+  background-color: #ffe8e4;
+  border: 1px solid tomato;
+  width: max(10vw, 120px);
+  padding: 10px;
+  outline: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ===== New Section for Ordered Food Cards ===== */
+.order-item-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+}
+
+.order-food-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff6f5;
+  border: 1px solid #ffd2cc;
+  border-radius: 10px;
+  padding: 8px;
+  width: 90px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.order-food-card:hover {
+  transform: scale(1.05);
+}
+
+.order-food-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.order-food-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2px;
+}
+
+.order-food-qty {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ===== Responsive Layout ===== */
+@media (max-width: 1000px) {
+  .order-item {
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+    padding: 15px 8px;
+  }
+
+  .order-item select {
+    padding: 5px;
+    font-size: 12px;
+  }
+
+  .order-item img {
+    width: 40px;
+  }
+
+  .order-item-images {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .order-food-card {
+    width: 70px;
+    padding: 5px;
+  }
+
+  .order-food-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .order-food-name {
+    font-size: 11px;
+  }
+
+  .order-food-qty {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .order-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .order-item-images {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .order-food-card {
+    width: 80px;
+  }
+
+  .order-item select {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+
+.order-container {
+  padding: 30px;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-item-image img {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.order-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
